@@ -68,12 +68,12 @@ public class User {
 
     @Override
     public String toString() {
-        return "User{" +
-                "id=" + id +
-                ", name='" + name + '\'' +
-                ", email='" + email + '\'' +
-                ", password='" + password + '\'' +
-                ", profileDescription='" + profileDescription + '\'' +
+        return "пользователь{" +
+                "идентификатор=" + id +
+                ", имя='" + name + '\'' +
+                ", почта='" + email + '\'' +
+                ", пароль='" + password + '\'' +
+                ", описание профиля='" + profileDescription + '\'' +
                 '}';
     }
 }

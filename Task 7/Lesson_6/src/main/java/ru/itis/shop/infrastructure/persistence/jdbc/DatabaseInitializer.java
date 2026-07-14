@@ -27,7 +27,7 @@ public class DatabaseInitializer {
              Statement statement = connection.createStatement()) {
             statement.execute(sql);
         } catch (SQLException e) {
-            throw new IllegalStateException("Cannot initialize database schema", e);
+            throw new IllegalStateException("не удалось инициализировать схему базы данных", e);
         }
     }
 
@@ -35,7 +35,7 @@ public class DatabaseInitializer {
         InputStream inputStream = DatabaseInitializer.class.getClassLoader().getResourceAsStream(fileName);
 
         if (inputStream == null) {
-            throw new IllegalStateException("File " + fileName + " not found");
+            throw new IllegalStateException("файл не найден");
         }
 
         StringBuilder sql = new StringBuilder();
@@ -47,7 +47,7 @@ public class DatabaseInitializer {
                 sql.append(line).append(System.lineSeparator());
             }
         } catch (IOException e) {
-            throw new IllegalStateException("Cannot read " + fileName, e);
+            throw new IllegalStateException("не удалось прочитать файл", e);
         }
 
         return sql.toString();

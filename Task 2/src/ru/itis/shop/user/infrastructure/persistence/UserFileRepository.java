@@ -59,6 +59,23 @@ public class UserFileRepository implements UserRepository {
     }
 
     @Override
+    public void updateDescription(String email, String description) {
+        List<User> users = findAll();
+
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileName))) {
+            for (User user : users) {
+                if (user.getEmail().equals(email)) {
+                    user.setProfileDescription(description);
+                }
+                writer.write(userMapper.toLine(user));
+                writer.newLine();
+            }
+        } catch (IOException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    @Override
     public void update(User updatedUser) {
         List<User> users = findAll();
 

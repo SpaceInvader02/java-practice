@@ -27,10 +27,10 @@ public class Main3 {
                 int affectedRowsCount = preparedStatement.executeUpdate();
 
                 if (affectedRowsCount != 1) {
-                    throw new SQLException("Can't insert");
+                    throw new SQLException("не удалось добавить запись");
                 }
 
-                System.out.println("Добавлено");
+                System.out.println("добавлено");
             }
         } catch (SQLException e) {
             throw new IllegalStateException(e);

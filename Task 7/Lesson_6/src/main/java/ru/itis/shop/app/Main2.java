@@ -24,15 +24,15 @@ public class Main2 {
             try (Statement statement = connection.createStatement()) {
                 String sql = "insert into account(email, password) values('" + email + "','" + password + "');";
 
-                System.out.println(sql);
+                System.out.println("запрос сформирован");
 
                 int affectedRowsCount = statement.executeUpdate(sql);
 
                 if (affectedRowsCount != 1) {
-                    throw new SQLException("Can't insert");
+                    throw new SQLException("не удалось добавить запись");
                 }
 
-                System.out.println("Добавлено");
+                System.out.println("добавлено");
             }
         } catch (SQLException e) {
             throw new IllegalStateException(e);

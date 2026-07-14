@@ -38,9 +38,7 @@ public class UserService {
             return false;
         }
 
-        User user = userOptional.get();
-        user.setProfileDescription(profileDescription);
-        userRepository.update(user);
+        userRepository.updateDescription(email, profileDescription);
         return true;
     }
 }

@@ -44,7 +44,7 @@ public class UserRepositoryJdbcImpl implements UserRepository {
             int affectedRowsCount = preparedStatement.executeUpdate();
 
             if (affectedRowsCount != 1) {
-                throw new SQLException("Can't insert user");
+                throw new SQLException("не удалось добавить пользователя");
             }
         } catch (SQLException e) {
             throw new IllegalStateException(e);
@@ -120,7 +120,7 @@ public class UserRepositoryJdbcImpl implements UserRepository {
             int affectedRowsCount = preparedStatement.executeUpdate();
 
             if (affectedRowsCount != 1) {
-                throw new SQLException("User with email <" + email + "> not found");
+                throw new SQLException("пользователь с почтой <" + email + "> не найден");
             }
         } catch (SQLException e) {
             throw new IllegalStateException(e);

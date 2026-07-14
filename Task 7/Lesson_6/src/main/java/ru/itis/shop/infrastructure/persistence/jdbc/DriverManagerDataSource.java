@@ -41,41 +41,41 @@ public class DriverManagerDataSource implements DataSource {
 
     @Override
     public Connection getConnection(String username, String password) throws SQLException {
-        throw new RuntimeException("Not implemented exception");
+        throw new RuntimeException("не реализовано");
     }
 
     @Override
     public PrintWriter getLogWriter() throws SQLException {
-        throw new RuntimeException("Not implemented exception");
+        throw new RuntimeException("не реализовано");
     }
 
     @Override
     public void setLogWriter(PrintWriter out) throws SQLException {
-        throw new RuntimeException("Not implemented exception");
+        throw new RuntimeException("не реализовано");
     }
 
     @Override
     public void setLoginTimeout(int seconds) throws SQLException {
-        throw new RuntimeException("Not implemented exception");
+        throw new RuntimeException("не реализовано");
     }
 
     @Override
     public int getLoginTimeout() throws SQLException {
-        throw new RuntimeException("Not implemented exception");
+        throw new RuntimeException("не реализовано");
     }
 
     @Override
     public Logger getParentLogger() throws SQLFeatureNotSupportedException {
-        throw new RuntimeException("Not implemented exception");
+        throw new RuntimeException("не реализовано");
     }
 
     @Override
     public <T> T unwrap(Class<T> iface) throws SQLException {
-        throw new RuntimeException("Not implemented exception");
+        throw new RuntimeException("не реализовано");
     }
 
     @Override
     public boolean isWrapperFor(Class<?> iface) throws SQLException {
-        throw new RuntimeException("Not implemented exception");
+        throw new RuntimeException("не реализовано");
     }
 }

@@ -55,77 +55,77 @@ public class UserConsoleOperations {
                 break;
             }
             default: {
-                System.out.println("Неизвестная команда");
+                System.out.println("неизвестная команда");
             }
         }
     }
 
     private static void printUserMenu() {
-        System.out.println("1. Регистрация пользователя");
-        System.out.println("2. Вход в систему");
-        System.out.println("3. Найти пользователя по id");
-        System.out.println("4. Обновить описание пользователя по почте");
-        System.out.println("5. Получить информацию обо всех пользователях");
-        System.out.println("6. Показать информацию о пользователях с заданным описанием профиля");
-        System.out.println("0. Выход");
+        System.out.println("1. регистрация пользователя");
+        System.out.println("2. вход в систему");
+        System.out.println("3. найти пользователя по идентификатору");
+        System.out.println("4. обновить описание пользователя по почте");
+        System.out.println("5. получить информацию обо всех пользователях");
+        System.out.println("6. показать информацию о пользователях с заданным описанием профиля");
+        System.out.println("0. выход");
     }
 
     private void signUp() {
-        System.out.println("Сейчас будем регистрировать пользователя");
-        System.out.println("Введите name:");
+        System.out.println("сейчас будем регистрировать пользователя");
+        System.out.println("введите имя:");
         String name = scanner.nextLine();
-        System.out.println("Введите email:");
+        System.out.println("введите почту:");
         String email = scanner.nextLine();
-        System.out.println("Введите password:");
+        System.out.println("введите пароль:");
         String password = scanner.nextLine();
-        System.out.println("Введите описание профиля:");
+        System.out.println("введите описание профиля:");
         String profileDescription = scanner.nextLine();
 
         userService.signUp(name, email, password, profileDescription);
-        System.out.println("Пользователь зарегистрирован");
+        System.out.println("пользователь зарегистрирован");
     }
 
     private void signIn() {
-        System.out.println("Вы можете войти в приложение");
-        System.out.println("Введите email:");
+        System.out.println("вы можете войти в приложение");
+        System.out.println("введите почту:");
         String email = scanner.nextLine();
-        System.out.println("Введите password:");
+        System.out.println("введите пароль:");
         String password = scanner.nextLine();
 
         if (userService.signIn(email, password)) {
-            System.out.println("Вы вошли в приложение");
+            System.out.println("вы вошли в приложение");
         } else {
-            System.out.println("Email или пароль не верны");
+            System.out.println("почта или пароль не верны");
         }
     }
 
     private void findById() {
-        System.out.println("Введите id:");
+        System.out.println("введите идентификатор:");
         Integer id = Integer.parseInt(scanner.nextLine());
 
         try {
             printUser(userService.getUserById(id));
         } catch (RuntimeException e) {
-            System.out.println("Пользователь не найден");
+            System.out.println("пользователь не найден");
         }
     }
 
     private void updateProfileDescriptionByEmail() {
-        System.out.println("Введите email:");
+        System.out.println("введите почту:");
         String email = scanner.nextLine();
-        System.out.println("Введите новое описание профиля:");
+        System.out.println("введите новое описание профиля:");
         String profileDescription = scanner.nextLine();
 
         try {
             userService.updateProfileDescriptionByEmail(email, profileDescription);
-            System.out.println("Описание обновлено");
+            System.out.println("описание обновлено");
         } catch (RuntimeException e) {
-            System.out.println("Пользователь не найден");
+            System.out.println("пользователь не найден");
         }
     }
 
     private void findByProfileDescription() {
-        System.out.println("Введите описание профиля:");
+        System.out.println("введите описание профиля:");
         String profileDescription = scanner.nextLine();
 
         printUsers(userService.getUsersByProfileDescription(profileDescription));
@@ -133,7 +133,7 @@ public class UserConsoleOperations {
 
     private void printUsers(List<UserDto> users) {
         if (users.isEmpty()) {
-            System.out.println("Пользователи не найдены");
+            System.out.println("пользователи не найдены");
             return;
         }
 

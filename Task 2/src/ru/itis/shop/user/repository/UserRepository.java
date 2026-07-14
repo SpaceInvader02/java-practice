@@ -12,5 +12,7 @@ public interface UserRepository {
 
     Optional<User> findById(String id);
 
+    void updateDescription(String email, String description);
+
     void update(User user);
 }

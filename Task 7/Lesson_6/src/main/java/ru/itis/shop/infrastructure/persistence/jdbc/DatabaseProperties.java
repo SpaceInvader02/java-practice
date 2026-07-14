@@ -23,12 +23,12 @@ public class DatabaseProperties {
 
         try (InputStream inputStream = DatabaseProperties.class.getClassLoader().getResourceAsStream(FILE_NAME)) {
             if (inputStream == null) {
-                throw new IllegalStateException("File " + FILE_NAME + " not found");
+                throw new IllegalStateException("файл с настройками базы данных не найден");
             }
 
             properties.load(inputStream);
         } catch (IOException e) {
-            throw new IllegalStateException("Cannot load " + FILE_NAME, e);
+            throw new IllegalStateException("не удалось загрузить настройки базы данных", e);
         }
 
         return new DatabaseProperties(
@@ -42,7 +42,7 @@ public class DatabaseProperties {
         String value = properties.getProperty(key);
 
         if (value == null || value.trim().isEmpty()) {
-            throw new IllegalStateException("Property " + key + " is required");
+            throw new IllegalStateException("обязательное свойство не заполнено");
         }
 
         return value;
